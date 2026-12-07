@@ -6,13 +6,12 @@
     <title>Página Personal - Diego Emiliano Navarro Arellano</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         :root {
-            --escom-blue: #0A2240;      
-            --ipn-guinda: #7A162B;      
-            --light-bg: #F0F2F5;        
+            --escom-blue: #0A2240;
+            --ipn-guinda: #7A162B;
+            --light-bg: #F0F2F5;
             --white: #FFFFFF;
             --text-dark: #333333;
             --text-gray: #666666;
@@ -32,13 +31,13 @@
             color: var(--text-dark);
             line-height: 1.7;
         }
-        
+
         p, li {
             text-align: justify;
             color: var(--text-gray);
             margin-bottom: 1rem;
         }
-        
+
         header {
             background: linear-gradient(135deg, var(--escom-blue) 0%, #1A3A63 100%);
             color: var(--white);
@@ -240,12 +239,30 @@
         .btn-download.guinda {
             background-color: var(--ipn-guinda);
         }
-        
+
         .btn-download.guinda:hover {
             background-color: var(--white);
             color: var(--ipn-guinda);
             border-color: var(--ipn-guinda);
             box-shadow: 0 5px 15px rgba(122, 22, 43, 0.2);
+        }
+
+        .key-view-link {
+            text-align: center;
+            margin-top: 1rem;
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+
+        .key-view-link a {
+            color: var(--escom-blue);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .key-view-link a:hover {
+            color: var(--ipn-guinda);
+            text-decoration: underline;
         }
 
         footer {
@@ -257,11 +274,17 @@
             font-size: 0.9rem;
         }
 
+        footer p {
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 0;
+        }
+
         @media (max-width: 768px) {
             header {
                 padding: 3rem 1rem 1.5rem;
             }
-            
+
             nav ul {
                 flex-wrap: wrap;
                 gap: 15px;
@@ -292,7 +315,7 @@
         <img src="foto.png" alt="Diego Navarro" class="profile-img">
         <h1>Diego Emiliano Navarro Arellano</h1>
         <h2>Estudiante de Ingeniería en Sistemas Computacionales | ESCOM - IPN</h2>
-        
+
         <div class="social-icons">
             <a href="https://www.youtube.com/@ogelboss95sw" target="_blank" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
             <a href="https://twitter.com/ogelboss95sw" target="_blank" title="X (Twitter)"><i class="fa-brands fa-x-twitter"></i></a>
@@ -313,7 +336,7 @@
 
     <!-- Contenido Principal -->
     <div class="container">
-        
+
         <!-- Formación Académica -->
         <section id="formacion">
             <h3>Formación Académica</h3>
@@ -334,7 +357,7 @@
                 <li><strong>Coleccionar LEGOs:</strong> Me apasiona la paciencia y el detalle que requiere ensamblar piezas para formar estructuras complejas.</li>
                 <li><strong>Cursos de Google:</strong> Siempre estoy en la búsqueda de expandir mis conocimientos tecnológicos mediante certificaciones y cursos autodidactas.</li>
             </ul>
-            
+
             <div class="hobbies-gallery">
                 <div>
                     <i class="fa-solid fa-gamepad"></i>
@@ -361,16 +384,19 @@
         <!-- Documentos -->
         <section id="documentos">
             <h3>Descargas y Llaves</h3>
-            <p>En esta sección podrás encontrar mi Currículum Vitae actualizado con mi trayectoria, así como mi llave pública, generada para la implementación segura del algoritmo de cifrado asimétrico RSA.</p>
-            
+            <p>En esta sección podrás encontrar mi Currículum Vitae actualizado con mi trayectoria, así como mi llave pública RSA-2048 en formato PEM para el intercambio seguro de información.</p>
+
             <div class="downloads-container">
                 <a href="Diego_Navarro_Resume.pdf" class="btn-download" download>
                     <i class="fa-solid fa-file-pdf"></i> Descargar CV
                 </a>
-                <a href="llave.pub" class="btn-download guinda" download>
-                    <i class="fa-solid fa-key"></i> Mi Llave Pública
+                <a href="llave_publica.pem" class="btn-download guinda" download="llave_publica_Diego_Navarro.pem">
+                    <i class="fa-solid fa-key"></i> Mi llave Pública
                 </a>
             </div>
+            <p class="key-view-link">
+                <a href="llave_publica.pem" target="_blank">Ver llave pública en el navegador (.pem)</a>
+            </p>
         </section>
 
     </div>
@@ -385,8 +411,8 @@
                 e.preventDefault();
                 const targetId = this.getAttribute('href').substring(1);
                 const targetElement = document.getElementById(targetId);
-                
-                if(targetElement) {
+
+                if (targetElement) {
                     window.scrollTo({
                         top: targetElement.offsetTop - 70,
                         behavior: 'smooth'
